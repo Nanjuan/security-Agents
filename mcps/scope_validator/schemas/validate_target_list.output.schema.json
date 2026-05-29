@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "validate_target_list.output.schema.json",
+  "title": "ScopeValidatorValidateTargetListOutput",
+  "type": "object",
+  "required": ["status", "project_id", "allowed_targets", "blocked_targets", "reason"],
+  "properties": {
+    "status": {"type": "string", "enum": ["allowed", "denied"]},
+    "project_id": {"type": "string"},
+    "allowed_targets": {
+      "type": "object",
+      "properties": {
+        "domains": {"type": "array", "items": {"type": "string"}},
+        "ips": {"type": "array", "items": {"type": "string"}},
+        "urls": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "blocked_targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {"type": "string"},
+          "value": {"type": "string"},
+          "reason": {"type": "string"}
+        }
+      }
+    },
+    "reason": {"type": "string"}
+  }
+}

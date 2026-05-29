@@ -1,0 +1,35 @@
+{
+  "result_id": "result_20260529043059713226",
+  "project_id": "tech_org",
+  "tool": {
+    "name": "whois",
+    "version": "unknown",
+    "mcp_server": "recon_mcp"
+  },
+  "target": {
+    "type": "domain",
+    "value": "example.com"
+  },
+  "status": "success",
+  "started_at": "2026-05-29T04:30:59Z",
+  "completed_at": "2026-05-29T04:30:59Z",
+  "summary": "Recon completed.",
+  "findings": [
+    {
+      "finding_id": "finding_20260529043059713216",
+      "title": "Recon output for example.com",
+      "severity": "informational",
+      "description": "[simulated] whois example.com",
+      "evidence": {
+        "output": "[simulated] whois example.com"
+      },
+      "recommendation": "Review discovered assets."
+    }
+  ],
+  "raw_artifact_path": "",
+  "metadata": {
+    "command_profile": "default",
+    "cost_usd": 0.0,
+    "tokens_used": 0
+  }
+}

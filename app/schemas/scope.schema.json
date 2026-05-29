@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scope.schema.json",
+  "type": "object",
+  "properties": {
+    "allowed_domains": {"type": "array", "items": {"type": "string"}},
+    "allowed_cidrs": {"type": "array", "items": {"type": "string"}},
+    "blacklisted_urls": {"type": "array", "items": {"type": "string"}},
+    "blacklisted_ips": {"type": "array", "items": {"type": "string"}}
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "project_id": "tech_org",
+  "allowed_domains": ["example.com"],
+  "allowed_cidrs": ["192.168.1.0/24"],
+  "blacklisted_urls": ["https://admin.example.com"],
+  "blacklisted_ips": ["192.168.1.1"]
+}

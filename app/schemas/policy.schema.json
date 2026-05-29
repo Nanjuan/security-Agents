@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "policy.schema.json",
+  "type": "object",
+  "required": ["agents"],
+  "properties": {
+    "agents": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["allowed_tools", "blocked_tools"],
+        "properties": {
+          "allowed_tools": {"type": "array", "items": {"type": "string"}},
+          "blocked_tools": {"type": "array", "items": {"type": "string"}},
+          "can_request_approval": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}

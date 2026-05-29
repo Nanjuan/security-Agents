@@ -1,0 +1,46 @@
+{
+  "mcpServers": {
+    "agentic-recon-stdio": {
+      "command": "python",
+      "args": ["-m", "app.mcp_stdio_server"],
+      "env": {
+        "MCP_TRANSPORT": "stdio",
+        "MCP_OUTPUT_ROOT": "${workspaceFolder}",
+        "MCP_CONFIG_ROOT": "${workspaceFolder}/config",
+        "DOCKER_RUNNER_SIMULATE": "true"
+      }
+    },
+    "agentic-recon-scope-validator": {
+      "command": "python",
+      "args": ["-m", "mcps.scope_validator"],
+      "env": {
+        "MCP_OUTPUT_ROOT": "${workspaceFolder}",
+        "MCP_CONFIG_ROOT": "${workspaceFolder}/config"
+      }
+    },
+    "agentic-recon-nmap": {
+      "command": "python",
+      "args": ["-m", "mcps.nmap"],
+      "env": {
+        "MCP_OUTPUT_ROOT": "${workspaceFolder}",
+        "MCP_CONFIG_ROOT": "${workspaceFolder}/config",
+        "DOCKER_RUNNER_SIMULATE": "true"
+      }
+    },
+    "agentic-recon-orchestrator": {
+      "command": "python",
+      "args": ["-m", "mcps.orchestrator"],
+      "env": {
+        "MCP_OUTPUT_ROOT": "${workspaceFolder}",
+        "MCP_CONFIG_ROOT": "${workspaceFolder}/config",
+        "DOCKER_RUNNER_SIMULATE": "true"
+      }
+    },
+    "agentic-recon-http": {
+      "url": "http://localhost:8080/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MCP_HTTP_TOKEN}"
+      }
+    }
+  }
+}

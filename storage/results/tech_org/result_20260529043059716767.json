@@ -1,0 +1,24 @@
+{
+  "result_id": "result_20260529043059716767",
+  "project_id": "tech_org",
+  "tool": {
+    "name": "testssl",
+    "version": "unknown",
+    "mcp_server": "testssl_mcp"
+  },
+  "target": {
+    "type": "url",
+    "value": "https://example.com"
+  },
+  "status": "success",
+  "started_at": "2026-05-29T04:30:59Z",
+  "completed_at": "2026-05-29T04:30:59Z",
+  "summary": "0 TLS findings.",
+  "findings": [],
+  "raw_artifact_path": "storage/artifacts/tech_org/testssl/https://example.com.json",
+  "metadata": {
+    "command_profile": "default",
+    "cost_usd": 0.0,
+    "tokens_used": 0
+  }
+}

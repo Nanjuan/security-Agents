@@ -1,0 +1,41 @@
+services:
+  mcp-orchestrator:
+    build: .
+    volumes:
+      - ${MCP_OUTPUT_ROOT:-./storage}:/data
+      - ./config:/app/config
+    environment:
+      - MCP_TRANSPORT=stdio
+      - MCP_OUTPUT_ROOT=/data
+      - MCP_CONFIG_ROOT=/app/config
+      - DOCKER_RUNNER_SIMULATE=false
+      - DOCKER_TOOL_RUNNER_IMAGE=agentic-recon-tool-runner
+    depends_on:
+      - tool-runner
+
+  tool-runner:
+    build:
+      context: ./mcps/docker/tool-runner
+    image: agentic-recon-tool-runner
+    volumes:
+      - ${MCP_OUTPUT_ROOT:-.}/.agentic-recon/artifacts:/artifacts
+    network_mode: bridge
+
+  mcp-http:
+    build: .
+    command: ["python", "-m", "app.mcp_http_server"]
+    ports:
+      - "8080:8080"
+    volumes:
+      - ${MCP_OUTPUT_ROOT:-./storage}:/data
+      - ./config:/app/config
+    environment:
+      - MCP_TRANSPORT=streamable-http
+      - MCP_HTTP_HOST=0.0.0.0
+      - MCP_HTTP_PORT=8080
+      - MCP_HTTP_TOKEN=${MCP_HTTP_TOKEN:-change-me}
+      - MCP_OUTPUT_ROOT=/data
+      - MCP_CONFIG_ROOT=/app/config
+      - DOCKER_RUNNER_SIMULATE=false
+    depends_on:
+      - tool-runner

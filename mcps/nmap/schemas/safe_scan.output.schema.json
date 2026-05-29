@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "safe_scan.output.schema.json",
+  "title": "NmapSafeScanOutput",
+  "type": "object",
+  "properties": {
+    "execution": {"type": "object"},
+    "normalized": {"$ref": "../../../app/schemas/normalized_result.schema.json"}
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "max_cost_usd": 10.0,
+  "max_tokens": 50000,
+  "default_estimated_cost_per_scan_usd": 0.01
+}

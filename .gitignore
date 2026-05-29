@@ -214,5 +214,5 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 
-# Streamlit
-.streamlit/secrets.toml
+# Agentic recon runtime data (written to AI workspace by default)
+.agentic-recon/

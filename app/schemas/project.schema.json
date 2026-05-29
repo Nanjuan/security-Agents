@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "project.schema.json",
+  "type": "object",
+  "required": ["project_id", "project", "targets", "scope"],
+  "properties": {
+    "project_id": {"type": "string"},
+    "project": {
+      "type": "object",
+      "required": ["name", "phase"],
+      "properties": {
+        "name": {"type": "string"},
+        "description": {"type": "string"},
+        "phase": {"type": "string"}
+      }
+    },
+    "targets": {
+      "type": "object",
+      "properties": {
+        "domains": {"type": "array", "items": {"type": "string"}},
+        "ips": {"type": "array", "items": {"type": "string"}},
+        "urls": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "scope": {"$ref": "scope.schema.json"},
+    "constraints": {"type": "object"},
+    "secrets": {"type": "object"},
+    "output": {"type": "object"}
+  }
+}

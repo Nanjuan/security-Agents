@@ -1,0 +1,22 @@
+{
+  "result_id": "result_20260529043059715125",
+  "project_id": "tech_org",
+  "tool": {
+    "name": "nmap",
+    "version": "unknown",
+    "mcp_server": "nmap_mcp"
+  },
+  "target": {
+    "type": "ip",
+    "value": "192.168.1.10"
+  },
+  "status": "success",
+  "started_at": "2026-05-29T04:30:59Z",
+  "completed_at": "2026-05-29T04:30:59Z",
+  "summary": "No open ports found.",
+  "findings": [],
+  "raw_artifact_path": "storage/artifacts/tech_org/nmap/192.168.1.10.xml",
+  "metadata": {
+    "command_profile": "nmap_safe_service_detection"
+  }
+}

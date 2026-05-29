@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "normalized_result.schema.json",
+  "type": "object",
+  "required": ["result_id", "project_id", "tool", "target", "status", "findings"],
+  "properties": {
+    "result_id": {"type": "string"},
+    "project_id": {"type": "string"},
+    "tool": {
+      "type": "object",
+      "required": ["name", "version", "mcp_server"],
+      "properties": {
+        "name": {"type": "string"},
+        "version": {"type": "string"},
+        "mcp_server": {"type": "string"}
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": ["type", "value"],
+      "properties": {
+        "type": {"type": "string"},
+        "value": {"type": "string"}
+      }
+    },
+    "status": {"type": "string"},
+    "started_at": {"type": "string"},
+    "completed_at": {"type": "string"},
+    "summary": {"type": "string"},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["finding_id", "title", "severity"],
+        "properties": {
+          "finding_id": {"type": "string"},
+          "title": {"type": "string"},
+          "severity": {"type": "string"},
+          "description": {"type": "string"},
+          "evidence": {"type": "object"},
+          "recommendation": {"type": "string"}
+        }
+      }
+    },
+    "raw_artifact_path": {"type": "string"},
+    "metadata": {"type": "object"}
+  }
+}

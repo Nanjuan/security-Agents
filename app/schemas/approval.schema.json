@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "approval.schema.json",
+  "type": "object",
+  "required": ["approval_id", "status"],
+  "properties": {
+    "approval_id": {"type": "string"},
+    "project_id": {"type": "string"},
+    "requested_by": {"type": "string"},
+    "action": {"type": "string"},
+    "risk_level": {"type": "string"},
+    "reason": {"type": "string"},
+    "targets": {"type": "array", "items": {"type": "string"}},
+    "proposed_command": {"type": "string"},
+    "status": {"type": "string", "enum": ["pending", "approved", "denied"]},
+    "message": {"type": "string"},
+    "decided_at": {"type": "string"},
+    "decided_by": {"type": "string"}
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "tools": [
+    {
+      "tool_name": "nmap.scan",
+      "server": "nmap_mcp",
+      "category": "network_scanning",
+      "risk_level": "medium",
+      "requires_scope_validation": true,
+      "requires_approval": false,
+      "enabled": true,
+      "supported_transports": [
+        "stdio",
+        "http"
+      ],
+      "profiles": {
+        "safe": "nmap_safe_service_detection",
+        "aggressive": "nmap_aggressive"
+      },
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "targets",
+          "scan_type"
+        ],
+        "properties": {
+          "targets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "scan_type": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "tool_name": "testssl.scan",
+      "server": "testssl_mcp",
+      "category": "tls_scanning",
+      "risk_level": "low",
+      "requires_scope_validation": true,
+      "requires_approval": false,
+      "enabled": true,
+      "supported_transports": [
+        "stdio",
+        "http"
+      ],
+      "profiles": {
+        "safe": "testssl_safe",
+        "full": "testssl_full"
+      },
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "targets"
+        ],
+        "properties": {
+          "targets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "tool_name": "nikto.scan",
+      "server": "nikto_mcp",
+      "category": "web_scanning",
+      "risk_level": "medium",
+      "requires_scope_validation": true,
+      "requires_approval": true,
+      "enabled": true,
+      "supported_transports": [
+        "stdio",
+        "http"
+      ],
+      "profiles": {
+        "safe": "nikto_safe"
+      },
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "targets"
+        ],
+        "properties": {
+          "targets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "tool_name": "httpx.probe",
+      "server": "httpx_mcp",
+      "category": "web_probing",
+      "risk_level": "low",
+      "requires_scope_validation": true,
+      "requires_approval": false,
+      "enabled": true,
+      "supported_transports": [
+        "stdio",
+        "http"
+      ],
+      "profiles": {
+        "probe": "httpx_probe"
+      },
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "targets"
+        ],
+        "properties": {
+          "targets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "tool_name": "nuclei.scan",
+      "server": "nuclei_mcp",
+      "category": "vulnerability_scanning",
+      "risk_level": "high",
+      "requires_scope_validation": true,
+      "requires_approval": true,
+      "enabled": true,
+      "supported_transports": [
+        "stdio",
+        "http"
+      ],
+      "profiles": {
+        "safe": "nuclei_safe"
+      },
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "targets"
+        ],
+        "properties": {
+          "targets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "tool_name": "recon.dns",
+      "server": "recon_mcp",
+      "category": "reconnaissance",
+      "risk_level": "low",
+      "requires_scope_validation": true,
+      "requires_approval": false,
+      "enabled": true,
+      "supported_transports": [
+        "stdio",
+        "http"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "target"
+        ],
+        "properties": {
+          "target": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "tool_name": "recon.whois",
+      "server": "recon_mcp",
+      "category": "reconnaissance",
+      "risk_level": "low",
+      "requires_scope_validation": true,
+      "requires_approval": false,
+      "enabled": true,
+      "supported_transports": [
+        "stdio",
+        "http"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "domain"
+        ],
+        "properties": {
+          "domain": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "command_profiles": {
+    "nmap_safe_service_detection": {
+      "name": "nmap_safe_service_detection",
+      "command_template": "nmap -sV --top-ports 100 --max-retries 2 --host-timeout 60s -oX /artifacts/{project_id}/nmap/{target}.xml {target}",
+      "requires_approval": false,
+      "requires_scope_validation": true
+    },
+    "nmap_aggressive": {
+      "name": "nmap_aggressive",
+      "command_template": "nmap -A -p- -oX /artifacts/{project_id}/nmap/{target}-aggressive.xml {target}",
+      "requires_approval": true,
+      "requires_scope_validation": true
+    },
+    "testssl_safe": {
+      "name": "testssl_safe",
+      "command_template": "testssl.sh --fast --jsonfile /artifacts/{project_id}/testssl/{target}.json {target}",
+      "requires_approval": false,
+      "requires_scope_validation": true
+    },
+    "testssl_full": {
+      "name": "testssl_full",
+      "command_template": "testssl.sh --jsonfile /artifacts/{project_id}/testssl/{target}-full.json {target}",
+      "requires_approval": true,
+      "requires_scope_validation": true
+    },
+    "nikto_safe": {
+      "name": "nikto_safe",
+      "command_template": "nikto -h {target} -Format json -output /artifacts/{project_id}/nikto/{target}.json",
+      "requires_approval": true,
+      "requires_scope_validation": true
+    },
+    "httpx_probe": {
+      "name": "httpx_probe",
+      "command_template": "httpx -u {target} -title -tech-detect -status-code -json -o /artifacts/{project_id}/httpx/{target}.json",
+      "requires_approval": false,
+      "requires_scope_validation": true
+    },
+    "nuclei_safe": {
+      "name": "nuclei_safe",
+      "command_template": "nuclei -u {target} -severity low,medium -jsonl -o /artifacts/{project_id}/nuclei/{target}.jsonl",
+      "requires_approval": true,
+      "requires_scope_validation": true
+    },
+    "dig_lookup": {
+      "name": "dig_lookup",
+      "command_template": "dig +short {target}",
+      "requires_approval": false,
+      "requires_scope_validation": true
+    },
+    "whois_lookup": {
+      "name": "whois_lookup",
+      "command_template": "whois {target}",
+      "requires_approval": false,
+      "requires_scope_validation": true
+    },
+    "nslookup_lookup": {
+      "name": "nslookup_lookup",
+      "command_template": "nslookup {target}",
+      "requires_approval": false,
+      "requires_scope_validation": true
+    },
+    "curl_probe": {
+      "name": "curl_probe",
+      "command_template": "curl -sI {target}",
+      "requires_approval": false,
+      "requires_scope_validation": true
+    }
+  }
+}

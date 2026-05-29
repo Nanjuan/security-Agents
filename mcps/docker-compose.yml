@@ -1,0 +1,12 @@
+# MCP tool-runner — run from repo root:
+#   export MCP_OUTPUT_ROOT="$(pwd)"
+#   docker compose -f mcp/docker-compose.yml up -d tool-runner
+
+services:
+  tool-runner:
+    build:
+      context: ./docker/tool-runner
+    image: agentic-recon-tool-runner
+    volumes:
+      - ${MCP_OUTPUT_ROOT:-.}/.agentic-recon/artifacts:/artifacts
+    network_mode: bridge

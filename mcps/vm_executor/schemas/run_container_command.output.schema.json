@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "run_container_command.output.schema.json",
+  "title": "VmExecutorRunContainerCommandOutput",
+  "type": "object",
+  "properties": {
+    "exit_code": {"type": "integer"},
+    "stdout": {"type": "string"},
+    "stderr": {"type": "string"},
+    "command": {"type": "string"},
+    "simulated": {"type": "boolean"},
+    "error": {"type": "string"}
+  }
+}

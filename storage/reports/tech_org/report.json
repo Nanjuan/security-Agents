@@ -1,0 +1,225 @@
+{
+  "project_id": "tech_org",
+  "project_summary": {
+    "name": "tech_org",
+    "description": "External recon and service analysis project for a technology environment.",
+    "total_findings": 3,
+    "scans_completed": 6
+  },
+  "scope": {
+    "allowed_domains": [
+      "example.com"
+    ],
+    "allowed_cidrs": [
+      "192.168.1.0/24"
+    ],
+    "blacklisted_urls": [
+      "https://admin.example.com"
+    ],
+    "blacklisted_ips": [
+      "192.168.1.1"
+    ]
+  },
+  "methodology": [
+    "Scope validation via Scope Validator MCP",
+    "Policy enforcement via Policy MCP",
+    "Docker-only execution via VM Executor MCP",
+    "Result normalization via Result Normalizer MCP"
+  ],
+  "discovered_assets": {
+    "domains": [
+      "example.com"
+    ],
+    "urls": [
+      "https://example.com"
+    ],
+    "ips": [
+      "192.168.1.10"
+    ]
+  },
+  "open_ports": [],
+  "tls_findings": [],
+  "web_findings": [],
+  "nuclei_findings": [],
+  "recommendations": [
+    "Review discovered assets."
+  ],
+  "normalized_results": [
+    {
+      "result_id": "result_20260529043059712733",
+      "project_id": "tech_org",
+      "tool": {
+        "name": "dig",
+        "version": "unknown",
+        "mcp_server": "recon_mcp"
+      },
+      "target": {
+        "type": "domain",
+        "value": "example.com"
+      },
+      "status": "success",
+      "started_at": "2026-05-29T04:30:59Z",
+      "completed_at": "2026-05-29T04:30:59Z",
+      "summary": "Recon completed.",
+      "findings": [
+        {
+          "finding_id": "finding_20260529043059712720",
+          "title": "Recon output for example.com",
+          "severity": "informational",
+          "description": "[simulated] dig +short example.com",
+          "evidence": {
+            "output": "[simulated] dig +short example.com"
+          },
+          "recommendation": "Review discovered assets."
+        }
+      ],
+      "raw_artifact_path": "",
+      "metadata": {
+        "command_profile": "default",
+        "cost_usd": 0.0,
+        "tokens_used": 0
+      }
+    },
+    {
+      "result_id": "result_20260529043059713226",
+      "project_id": "tech_org",
+      "tool": {
+        "name": "whois",
+        "version": "unknown",
+        "mcp_server": "recon_mcp"
+      },
+      "target": {
+        "type": "domain",
+        "value": "example.com"
+      },
+      "status": "success",
+      "started_at": "2026-05-29T04:30:59Z",
+      "completed_at": "2026-05-29T04:30:59Z",
+      "summary": "Recon completed.",
+      "findings": [
+        {
+          "finding_id": "finding_20260529043059713216",
+          "title": "Recon output for example.com",
+          "severity": "informational",
+          "description": "[simulated] whois example.com",
+          "evidence": {
+            "output": "[simulated] whois example.com"
+          },
+          "recommendation": "Review discovered assets."
+        }
+      ],
+      "raw_artifact_path": "",
+      "metadata": {
+        "command_profile": "default",
+        "cost_usd": 0.0,
+        "tokens_used": 0
+      }
+    },
+    {
+      "result_id": "result_20260529043059713689",
+      "project_id": "tech_org",
+      "tool": {
+        "name": "nslookup",
+        "version": "unknown",
+        "mcp_server": "recon_mcp"
+      },
+      "target": {
+        "type": "domain",
+        "value": "192.168.1.10"
+      },
+      "status": "success",
+      "started_at": "2026-05-29T04:30:59Z",
+      "completed_at": "2026-05-29T04:30:59Z",
+      "summary": "Recon completed.",
+      "findings": [
+        {
+          "finding_id": "finding_20260529043059713680",
+          "title": "Recon output for 192.168.1.10",
+          "severity": "informational",
+          "description": "[simulated] nslookup 192.168.1.10",
+          "evidence": {
+            "output": "[simulated] nslookup 192.168.1.10"
+          },
+          "recommendation": "Review discovered assets."
+        }
+      ],
+      "raw_artifact_path": "",
+      "metadata": {
+        "command_profile": "default",
+        "cost_usd": 0.0,
+        "tokens_used": 0
+      }
+    },
+    {
+      "result_id": "result_20260529043059715125",
+      "project_id": "tech_org",
+      "tool": {
+        "name": "nmap",
+        "version": "unknown",
+        "mcp_server": "nmap_mcp"
+      },
+      "target": {
+        "type": "ip",
+        "value": "192.168.1.10"
+      },
+      "status": "success",
+      "started_at": "2026-05-29T04:30:59Z",
+      "completed_at": "2026-05-29T04:30:59Z",
+      "summary": "No open ports found.",
+      "findings": [],
+      "raw_artifact_path": "storage/artifacts/tech_org/nmap/192.168.1.10.xml",
+      "metadata": {
+        "command_profile": "nmap_safe_service_detection"
+      }
+    },
+    {
+      "result_id": "result_20260529043059716057",
+      "project_id": "tech_org",
+      "tool": {
+        "name": "httpx",
+        "version": "unknown",
+        "mcp_server": "httpx_mcp"
+      },
+      "target": {
+        "type": "url",
+        "value": "https://example.com"
+      },
+      "status": "success",
+      "started_at": "2026-05-29T04:30:59Z",
+      "completed_at": "2026-05-29T04:30:59Z",
+      "summary": "0 HTTP probes.",
+      "findings": [],
+      "raw_artifact_path": "storage/artifacts/tech_org/httpx/https://example.com.json",
+      "metadata": {
+        "command_profile": "default",
+        "cost_usd": 0.0,
+        "tokens_used": 0
+      }
+    },
+    {
+      "result_id": "result_20260529043059716767",
+      "project_id": "tech_org",
+      "tool": {
+        "name": "testssl",
+        "version": "unknown",
+        "mcp_server": "testssl_mcp"
+      },
+      "target": {
+        "type": "url",
+        "value": "https://example.com"
+      },
+      "status": "success",
+      "started_at": "2026-05-29T04:30:59Z",
+      "completed_at": "2026-05-29T04:30:59Z",
+      "summary": "0 TLS findings.",
+      "findings": [],
+      "raw_artifact_path": "storage/artifacts/tech_org/testssl/https://example.com.json",
+      "metadata": {
+        "command_profile": "default",
+        "cost_usd": 0.0,
+        "tokens_used": 0
+      }
+    }
+  ],
+  "markdown": "# Security Recon Report \u2014 tech_org\n\n## Project Summary\n- **Name:** tech_org\n- **Findings:** 3\n- **Scans:** 6\n\n## Scope\n```json\n{\n  \"allowed_domains\": [\n    \"example.com\"\n  ],\n  \"allowed_cidrs\": [\n    \"192.168.1.0/24\"\n  ],\n  \"blacklisted_urls\": [\n    \"https://admin.example.com\"\n  ],\n  \"blacklisted_ips\": [\n    \"192.168.1.1\"\n  ]\n}\n```\n\n## Methodology\n- Scope validation via Scope Validator MCP\n- Policy enforcement via Policy MCP\n- Docker-only execution via VM Executor MCP\n- Result normalization via Result Normalizer MCP\n\n## Open Ports\nTotal: 0\n\n## TLS Findings\nTotal: 0\n\n## Web Findings\nTotal: 0\n\n## Recommendations\n- Review discovered assets.\n"
+}

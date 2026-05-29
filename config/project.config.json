@@ -1,0 +1,57 @@
+{
+  "project_id": "tech_org",
+  "project": {
+    "name": "tech_org",
+    "description": "External recon and service analysis project for a technology environment.",
+    "phase": "created"
+  },
+  "targets": {
+    "domains": ["example.com"],
+    "urls": ["https://example.com"],
+    "ips": ["192.168.1.10"]
+  },
+  "scope": {
+    "allowed_domains": ["example.com"],
+    "allowed_cidrs": ["192.168.1.0/24"],
+    "blacklisted_urls": ["https://admin.example.com"],
+    "blacklisted_ips": ["192.168.1.1"]
+  },
+  "constraints": {
+    "max_cost_usd": 10,
+    "max_tokens": 50000,
+    "allowed_tools": [
+      "nmap",
+      "testssl",
+      "nikto",
+      "httpx",
+      "nuclei",
+      "dig",
+      "whois",
+      "nslookup",
+      "curl"
+    ],
+    "blocked_actions": [
+      "bruteforce",
+      "credential_attack",
+      "dos",
+      "exploit_execution"
+    ]
+  },
+  "secrets": {
+    "enterprise_api_token": "secret://enterprise_api/main_token"
+  },
+  "output": {
+    "formats": ["json", "markdown"],
+    "report_sections": [
+      "project_summary",
+      "scope",
+      "methodology",
+      "discovered_assets",
+      "open_ports",
+      "tls_findings",
+      "web_findings",
+      "nuclei_findings",
+      "recommendations"
+    ]
+  }
+}

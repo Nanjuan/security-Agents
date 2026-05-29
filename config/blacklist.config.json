@@ -1,0 +1,18 @@
+{
+  "domains": [],
+  "ips": ["192.168.1.1"],
+  "urls": ["https://admin.example.com"],
+  "patterns": [
+    "rm -rf",
+    "sudo",
+    "chmod 777",
+    "masscan",
+    "hydra",
+    "sqlmap",
+    "nc -e",
+    "bash -i",
+    "reverse shell",
+    "mkfifo",
+    "/dev/tcp"
+  ]
+}

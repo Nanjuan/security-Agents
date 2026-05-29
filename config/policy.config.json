@@ -1,0 +1,57 @@
+{
+  "agents": {
+    "orchestrator_agent": {
+      "allowed_tools": ["*"],
+      "blocked_tools": [],
+      "can_request_approval": true
+    },
+    "planning_agent": {
+      "allowed_tools": [
+        "knowledge_repo_mcp.read_resource",
+        "tool_registry_mcp.list_tools"
+      ],
+      "blocked_tools": ["vm_executor_mcp.run_command"],
+      "can_request_approval": false
+    },
+    "recon_agent": {
+      "allowed_tools": [
+        "recon_mcp.*",
+        "scope_validator_mcp.*",
+        "result_normalizer_mcp.*"
+      ],
+      "blocked_tools": ["vm_executor_mcp.run_command"],
+      "can_request_approval": false
+    },
+    "nmap_agent": {
+      "allowed_tools": [
+        "nmap_mcp.*",
+        "scope_validator_mcp.*",
+        "approval_mcp.request_approval",
+        "result_normalizer_mcp.*"
+      ],
+      "blocked_tools": ["secrets_mcp.read_secret"],
+      "can_request_approval": true
+    },
+    "web_scan_agent": {
+      "allowed_tools": [
+        "testssl_mcp.*",
+        "nikto_mcp.*",
+        "httpx_mcp.*",
+        "nuclei_mcp.*",
+        "scope_validator_mcp.*",
+        "approval_mcp.request_approval",
+        "result_normalizer_mcp.*"
+      ],
+      "blocked_tools": ["secrets_mcp.read_secret"],
+      "can_request_approval": true
+    },
+    "result_analysis_agent": {
+      "allowed_tools": [
+        "result_normalizer_mcp.*",
+        "project_mcp.store_result"
+      ],
+      "blocked_tools": ["vm_executor_mcp.*"],
+      "can_request_approval": false
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "result_id": "result_20260529043059713689",
+  "project_id": "tech_org",
+  "tool": {
+    "name": "nslookup",
+    "version": "unknown",
+    "mcp_server": "recon_mcp"
+  },
+  "target": {
+    "type": "domain",
+    "value": "192.168.1.10"
+  },
+  "status": "success",
+  "started_at": "2026-05-29T04:30:59Z",
+  "completed_at": "2026-05-29T04:30:59Z",
+  "summary": "Recon completed.",
+  "findings": [
+    {
+      "finding_id": "finding_20260529043059713680",
+      "title": "Recon output for 192.168.1.10",
+      "severity": "informational",
+      "description": "[simulated] nslookup 192.168.1.10",
+      "evidence": {
+        "output": "[simulated] nslookup 192.168.1.10"
+      },
+      "recommendation": "Review discovered assets."
+    }
+  ],
+  "raw_artifact_path": "",
+  "metadata": {
+    "command_profile": "default",
+    "cost_usd": 0.0,
+    "tokens_used": 0
+  }
+}
